@@ -24,6 +24,11 @@ export type FlipCard = {
   message: string
 }
 
+/** Public files live under the site base (for example /birthday/ on GitHub Pages). */
+function photo(file: string) {
+  return `${import.meta.env.BASE_URL}photos/${file}`
+}
+
 export const personal = {
   senderName: 'Gezahegn',
   /** First name used in greetings */
@@ -33,9 +38,9 @@ export const personal = {
   receiverFullName: 'Mihiret Dejene',
 
   photos: {
-    mercy: '/photos/mercy-portrait.jpg',
-    mercySmile: '/photos/mercy-hoodie.jpg',
-    us: '/photos/us-close.jpg',
+    mercy: photo('mercy-portrait.jpg'),
+    mercySmile: photo('mercy-hoodie.jpg'),
+    us: photo('us-close.jpg'),
   },
 
   /** ISO date YYYY-MM-DD. Leave empty to skip the countdown. */
@@ -68,42 +73,42 @@ Yours, in this life and in every gentle tomorrow,`,
       date: 'I. This smile',
       caption:
         'Mihiret, this is the face I would choose in every lifetime. Soft, bright, and completely you.',
-      image: '/photos/mercy-hoodie.jpg',
+      image: photo('mercy-hoodie.jpg'),
     },
     {
       id: 'm2',
       date: 'II. Close',
       caption:
         'Your head on my shoulder. Gravel under us, the world a little noisy, and still — this is home.',
-      image: '/photos/us-close.jpg',
+      image: photo('us-close.jpg'),
     },
     {
       id: 'm3',
       date: 'III. Playful',
       caption:
         'Green fields, a wide sky, and you making that face. Mercy, never stop being this alive.',
-      image: '/photos/us-fields.jpg',
+      image: photo('us-fields.jpg'),
     },
     {
       id: 'm4',
       date: 'IV. Your joy',
       caption:
         'That laugh. That sweater. That day we were simply happy, and I got to stand next to it.',
-      image: '/photos/us-smile.jpg',
+      image: photo('us-smile.jpg'),
     },
     {
       id: 'm5',
       date: 'V. Quiet',
       caption:
         'Lying on the grass, looking at the same sky. I did not need a plan. I only needed you here.',
-      image: '/photos/us-grass.jpg',
+      image: photo('us-grass.jpg'),
     },
     {
       id: 'm6',
       date: 'VI. Mihiret',
       caption:
         'If anyone asked why I built this whole world for your birthday, I would just show them this.',
-      image: '/photos/mercy-portrait.jpg',
+      image: photo('mercy-portrait.jpg'),
     },
   ] satisfies Memory[],
 
